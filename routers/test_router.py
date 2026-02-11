@@ -1,0 +1,24 @@
+from fastapi import APIRouter
+from typing import Union
+from pydantic import BaseModel
+test = APIRouter(prefix="/test",tags=["test"])
+
+
+class Item(BaseModel):
+    name:str
+    price:float
+    is_offer:Union[bool,None]=True
+
+@test.get("/")
+def hello():
+    return {"hello":"word!"}
+
+@test.get("/items/{item_id}")
+def read_item(item_id: int, q: Union[str, None] = None):
+    return {"item_id": item_id, "q": q}
+
+
+@test.put("/items/{item_id}")
+
+def ooz(item_id:int,item:Item):
+    return {"item_name":item.name,"item_id":item_id,"item":item}
